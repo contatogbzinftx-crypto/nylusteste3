@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Garante que um usuário só pode acessar sua própria subcoleção de projetos.
+    match /projects/{userId}/userProjects/{projectId} {
+      allow read, write, create, delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

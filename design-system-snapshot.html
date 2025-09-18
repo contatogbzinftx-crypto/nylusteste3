@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Snapshot</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background-color: #121212;
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2 {
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            color: #A06CD5;
+        }
+        pre {
+            background-color: #1e1e1e;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 14px;
+        }
+        .file-block {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Design System and Components Snapshot</h1>
+    <p>Este arquivo contém o código-fonte dos principais arquivos de design, estilo e componentes visuais do seu projeto.</p>
+
+    <!-- src/app/globals.css -->
+    <div class="file-block">
+        <h2>File: src/app/globals.css</h2>
+        <pre><code>@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 270 9% 10%;
+    --foreground: 210 40% 98%;
+    --card: 270 10% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 270 10% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 266 89% 68%; /* Roxo vibrante #A06CD5 */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 201 82% 71%; /* Azul contrastante #6CB4D5 */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 266 89% 68%;
+    --radius: 24px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border/40;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes animated-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+</code></pre>
+    </div>
+
+    <!-- tailwind.config.ts -->
+    <div class="file-block">
+        <h2>File: src/tailwind.config.ts</h2>
+        <pre><code>import type {Config} from 'tailwindcss';
+
+export default {
+  darkMode: ['class'],
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    container: {
+      center: true,
+      padding: '2rem',
+      screens: {
+        '2xl': '1400px',
+      },
+    },
+    extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', 'sans-serif'],
+        grotesk: ['var(--font-space-grotesk)', 'sans-serif'],
+      },
+      colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        card: {
+          DEFAULT: 'hsl(var(--card))',
+          foreground: 'hsl(var(--card-foreground))',
+        },
+        popover: {
+          DEFAULT: 'hsl(var(--popover))',
+          foreground: 'hsl(var(--popover-foreground))',
+        },
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
+        secondary: {
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted))',
+          foreground: 'hsl(var(--muted-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive))',
+          foreground: 'hsl(var(--destructive-foreground))',
+        },
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 8px)',
+        sm: 'calc(var(--radius) - 16px)',
+      },
+      keyframes: {
+        'accordion-down': {
+          from: {
+            height: '0',
+          },
+          to: {
+            height: 'var(--radix-accordion-content-height)',
+          },
+        },
+        'accordion-up': {
+          from: {
+            height: 'var(--radix-accordion-content-height)',
+          },
+          to: {
+            height: '0',
+          },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+} satisfies Config;
+</code></pre>
+    </div>
+
+    <!-- src/components/access-page.tsx -->
+    <div class="file-block">
+        <h2>File: src/components/access-page.tsx</h2>
+        <pre><code>"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { motion, AnimatePresence } from "framer-motion";
+import AnimatedLogo from "./animated-logo";
+
+const AnimatedText = ({ text, el: Wrapper = "p", className }: { text: string, el?: keyof JSX.IntrinsicElements, className?: string }) => {
+  const letters = text.split("");
+  return (
+    &lt;Wrapper className={className}&gt;
+      &lt;AnimatePresence&gt;
+        {letters.map((letter, i) => (
+          &lt;motion.span
+            key={`${letter}-${i}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              delay: 0.5 + i * 0.03,
+              duration: 0.5,
+              ease: "easeOut",
+            }}
+            style={{ display: 'inline-block', whiteSpace: 'pre' }}
+          &gt;
+            {letter === " " ? " " : letter}
+          &lt;/motion.span&gt;
+        ))}
+      &lt;/AnimatePresence&gt;
+    &lt;/Wrapper&gt;
+  );
+};
+
+interface AccessPageProps {
+    onAccessGranted: () => void;
+}
+
+export default function AccessPage({ onAccessGranted }: AccessPageProps) {
+  const [accessCode, setAccessCode] = useState("");
+  const [error, setError] = useState("");
+  const [isFocused, setIsFocused] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (accessCode === "2525") {
+      onAccessGranted();
+    } else {
+      setError("CÓDIGO DE ACESSO INVÁLIDO");
+      setAccessCode("");
+    }
+  };
+
+  return (
+    &lt;div className="relative flex justify-center items-center min-h-screen w-full z-10 p-4"&gt;
+      &lt;motion.div
+        className="w-full max-w-md"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+      &gt;
+        &lt;div className="p-8 backdrop-blur-lg bg-black/20 border border-primary/20 shadow-2xl shadow-primary/20 rounded-2xl"&gt;
+          &lt;div className="text-center"&gt;
+            &lt;motion.div 
+              className="mx-auto mb-6 w-16 h-16"
+              initial={{ opacity: 0, scale: 0.5}}
+              animate={{ opacity: 1, scale: 1}}
+              transition={{ delay: 0.3, duration: 0.5}}
+            &gt;
+              &lt;AnimatedLogo /&gt;
+            &lt;/motion.div&gt;
+            
+            &lt;AnimatedText text="Nex Prompt" el="h1" className="text-3xl font-bold tracking-tight text-white font-grotesk" /&gt;
+            
+            &lt;motion.p
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: isFocused ? 0.5 : 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.5 }}
+              className="text-sm text-white/60 pt-2"
+            &gt;
+              Acessar interface de criação de prompt.
+            &lt;/motion.p&gt;
+          &lt;/div&gt;
+          &lt;form onSubmit={handleSubmit} className="mt-8"&gt;
+            &lt;div className="space-y-4"&gt;
+              &lt;div className="space-y-2"&gt;
+                &lt;Label htmlFor="access-code" className="text-white/50 text-xs tracking-widest uppercase"&gt;
+                  Chave de Acesso
+                &lt;/Label&gt;
+                &lt;div className="relative"&gt;
+                  &lt;Input
+                    id="access-code"
+                    type="password"
+                    value={accessCode}
+                    onFocus={() => setIsFocused(true)}
+                    onBlur={() => setIsFocused(false)}
+                    onChange={(e) => {
+                      setAccessCode(e.target.value);
+                      if (error) setError("");
+                    }}
+                    className="w-full text-center text-lg tracking-[0.5em]"
+                    autoComplete="current-password"
+                  /&gt;
+                &lt;/div&gt;
+                {error && &lt;p className="text-sm text-red-500 text-center pt-2 font-mono tracking-wider"&gt;{error}&lt;/p&gt;}
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div className="mt-6"&gt;
+              &lt;motion.div
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 17 }}
+              &gt;
+                &lt;Button type="submit" className="w-full text-base py-3 font-semibold tracking-wide h-12"&gt;
+                  ACESSAR
+                &lt;/Button&gt;
+              &lt;/motion.div&gt;
+            &lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/div&gt;
+      &lt;/motion.div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+    </div>
+
+    <!-- src/components/LoginBackground.tsx -->
+    <div class="file-block">
+        <h2>File: src/components/LoginBackground.tsx</h2>
+        <pre><code>"use client";
+
+import React, { useEffect, useState, memo } from "react";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
+import type { ISourceOptions } from "@tsparticles/engine";
+
+const LoginBackground = () => {
+  const [init, setInit] = useState(false);
+
+  useEffect(() => {
+    initParticlesEngine(async (engine) => {
+      await loadSlim(engine);
+    }).then(() => {
+      setInit(true);
+    });
+  }, []);
+
+  const particleOptions: ISourceOptions = {
+    background: {
+      color: {
+        value: "#0c0a1a",
+      },
+    },
+    fpsLimit: 60,
+    interactivity: {
+      events: {
+        onHover: {
+          enable: true,
+          mode: "grab", 
+        },
+        onClick: {
+            enable: true,
+            mode: "push"
+        }
+      },
+      modes: {
+        grab: {
+          distance: 250,
+          links: {
+            opacity: 1,
+          }
+        },
+        push: {
+            quantity: 4
+        }
+      },
+    },
+    particles: {
+      color: {
+        value: "#A06CD5",
+      },
+      links: {
+        color: "#6CB4D5",
+        distance: 150,
+        enable: true,
+        opacity: 0.3,
+        width: 1,
+      },
+       collisions: {
+        enable: true,
+      },
+      move: {
+        direction: "none",
+        enable: true,
+        outModes: {
+          default: "bounce",
+        },
+        random: true,
+        speed: 0.8,
+        straight: false,
+      },
+      number: {
+        density: {
+          enable: true,
+        },
+        value: 150, 
+      },
+      opacity: {
+        value: {min: 0.3, max: 0.8},
+         animation: {
+            enable: true,
+            speed: 0.5,
+            minimumValue: 0.2,
+            sync: false
+        }
+      },
+      shape: {
+        type: "circle",
+      },
+      size: {
+        value: { min: 1, max: 2.5 },
+      },
+    },
+    detectRetina: true,
+  };
+
+  if (!init) {
+    return null;
+  }
+
+  return (
+    &lt;div 
+        className="fixed top-0 left-0 w-full h-full z-0" 
+        style={{
+            background: 'linear-gradient(135deg, #0d061f 0%, #1a0c2e 50%, #0c0a1a 100%)',
+            backgroundSize: '400% 400%',
+            animation: 'animated-gradient 15s ease infinite'
+        }}
+    &gt;
+      &lt;Particles id="tsparticles-login" options={particleOptions} /&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default memo(LoginBackground);
+</code></pre>
+    </div>
+
+    <!-- src/components/animated-logo.tsx -->
+    <div class="file-block">
+        <h2>File: src/components/animated-logo.tsx</h2>
+        <pre><code>"use client";
+
+import { motion } from 'framer-motion';
+
+const AnimatedLogo = () => {
+  const svgVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const pathVariants = {
+    hidden: { pathLength: 0, opacity: 0 },
+    visible: {
+      pathLength: 1,
+      opacity: 1,
+      transition: {
+        duration: 1.2,
+        ease: 'easeInOut',
+      },
+    },
+  };
+  
+  const pulseVariant = {
+    initial: { scale: 1, filter: "drop-shadow(0 0 3px hsl(var(--primary)))" },
+    animate: {
+      scale: [1, 1.03, 1],
+      filter: ["drop-shadow(0 0 2px hsl(var(--primary)))", "drop-shadow(0 0 8px hsl(var(--primary)))", "drop-shadow(0 0 2px hsl(var(--primary)))"],
+      transition: {
+        duration: 4,
+        ease: "easeInOut",
+        repeat: Infinity,
+        delay: 1.5,
+      }
+    }
+  }
+
+  return (
+    &lt;motion.svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 100 100"
+      variants={svgVariants}
+      initial="hidden"
+      animate="visible"
+      fill="none"
+    &gt;
+      &lt;defs&gt;
+        &lt;filter id="glow" x="-50%" y="-50%" width="200%" height="200%"&gt;
+          &lt;feGaussianBlur stdDeviation="3" result="coloredBlur" /&gt;
+          &lt;feMerge&gt;
+            &lt;feMergeNode in="coloredBlur" /&gt;
+            &lt;feMergeNode in="SourceGraphic" /&gt;
+          &lt;/feMerge&gt;
+        &lt;/filter&gt;
+        &lt;linearGradient id="purple-blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%"&gt;
+            &lt;stop offset="0%" style={{stopColor: 'hsl(var(--primary))', stopOpacity: 1}} /&gt;
+            &lt;stop offset="100%" style={{stopColor: 'hsl(var(--accent))', stopOpacity: 1}} /&gt;
+        &lt;/linearGradient&gt;
+      &lt;/defs&gt;
+
+      &lt;motion.g variants={pulseVariant}&gt;
+        {/* Main Hexagon */}
+        &lt;motion.polygon
+          points="50,10 93.3,35 93.3,85 50,110 6.7,85 6.7,35"
+          stroke="url(#purple-blue-gradient)"
+          strokeWidth="1.5"
+          variants={pathVariants}
+          filter="url(#glow)"
+        /&gt;
+
+        {/* Inner lines creating a sense of depth and connection */}
+        &lt;motion.path d="M50 10 V 30" stroke="hsl(var(--primary))" strokeOpacity="0.5" strokeWidth="1" variants={pathVariants} /&gt;
+        &lt;motion.path d="M50 110 V 90" stroke="hsl(var(--accent))" strokeOpacity="0.5" strokeWidth="1" variants={pathVariants} /&gt;
+        &lt;motion.path d="M93.3 35 L 75 45" stroke="hsl(var(--primary))" strokeOpacity="0.5" strokeWidth="1" variants={pathVariants} /&gt;
+        &lt;motion.path d="M6.7 85 L 25 75" stroke="hsl(var(--accent))" strokeOpacity="0.5" strokeWidth="1" variants={pathVariants} /&gt;
+        
+        {/* Central 'N' letter for Nex */}
+        &lt;motion.path
+          d="M35 70 L 35 40 L 65 70 L 65 40"
+          stroke="white"
+          strokeWidth="4"
+          strokeLinecap="round"
+          variants={{
+            hidden: { pathLength: 0, opacity: 0 },
+            visible: {
+              pathLength: 1,
+              opacity: 1,
+              transition: {
+                delay: 0.8,
+                duration: 1,
+                ease: 'easeInOut',
+              },
+            },
+          }}
+        /&gt;
+      &lt;/motion.g&gt;
+
+      {/* Corner connection points */}
+      &lt;motion.circle cx="50" cy="10" r="2.5" fill="white" variants={pathVariants} /&gt;
+      &lt;motion.circle cx="93.3" cy="35" r="2.5" fill="white" variants={pathVariants} /&gt;
+      &lt;motion.circle cx="93.3" cy="85" r="2.5" fill="white" variants={pathVariants} /&gt;
+      &lt;motion.circle cx="50" cy="110" r="2.5" fill="white" variants={pathVariants} /&gt;
+      &lt;motion.circle cx="6.7" cy="85" r="2.5" fill="white" variants={pathVariants} /&gt;
+      &lt;motion.circle cx="6.7" cy="35" r="2.5" fill="white" variants={pathVariants} /&gt;
+    &lt;/motion.svg&gt;
+  );
+};
+
+export default AnimatedLogo;
+</code></pre>
+    </div>
+
+    <!-- src/components/ui/button.tsx -->
+    <div class="file-block">
+        <h2>File: src/components/ui/button.tsx</h2>
+        <pre><code>import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const buttonVariants = cva(
+  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 hover:shadow-primary/40",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline:
+          "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-white/10 hover:text-white",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-10 px-4 py-2",
+        sm: "h-9 rounded-md px-3",
+        lg: "h-11 rounded-md px-8",
+        icon: "h-10 w-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt;,
+    VariantProps&lt;typeof buttonVariants&gt; {
+  asChild?: boolean
+}
+
+const Button = React.forwardRef&lt;HTMLButtonElement, ButtonProps&gt;(
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "button"
+
+    return (
+      &lt;Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        {...props}
+      /&gt;
+    )
+  }
+)
+Button.displayName = "Button"
+
+export { Button, buttonVariants }
+</code></pre>
+    </div>
+
+
+</body>
+</html>
